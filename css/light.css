@@ -1,0 +1,179 @@
+/* =========================================================
+   Noisette — Açık tema (html[data-mode="light"])
+   Üst menüdeki güneş/ay düğmesiyle açılır (js/season.js, js/prefs.js).
+   Koyu tema varsayılandır. Yüksek kontrast açıksa koyu yüksek kontrast
+   kazanır (:not(.a11y-contrast)). Alt bilgi ve 3D Samsun maketi kendi
+   koyu zeminlerini korur.
+   ========================================================= */
+html[data-mode="light"]:not(.a11y-contrast) {
+  color-scheme: light;
+
+  --bg: #F6EFE5;
+  --surface: rgba(255, 255, 255, .72);
+  --surface-2: rgba(74, 37, 12, .07);
+  --solid-surface: #FFFBF5;
+  --text: #2B1A0F;
+  --text-muted: rgba(43, 26, 15, .74);
+  --heading: #1A0E06;
+  --accent: #9A5F2E;
+  --accent-hover: #84501F;
+  --accent-ink: #FFFFFF;
+  --accent-2: #C98A4B;
+  --accent-text: #8A4B1F;
+  --link: #8A4B1F;
+  --eyebrow: #8A4B1F;
+  --border: rgba(74, 37, 12, .14);
+  --border-strong: rgba(74, 37, 12, .32);
+  --focus: #1C6DD0;
+  --placeholder: rgba(43, 26, 15, .55);
+
+  --glass-bg: rgba(255, 255, 255, .62);
+  --glass-border: rgba(74, 37, 12, .13);
+  --art-bg: radial-gradient(circle at 50% 55%, rgba(201, 138, 75, .18) 0%, rgba(255, 255, 255, .4) 70%);
+  --tag-bg: rgba(74, 37, 12, .06);
+  --tag-ink: #5A2F17;
+  --tag-border: 1px solid rgba(74, 37, 12, .16);
+  --cta-bg: radial-gradient(600px 300px at 100% 0%, rgba(201, 138, 75, .28), transparent 70%), rgba(255, 255, 255, .66);
+  --cta-ink: #1A0E06;
+  --price: #8A4B1F;
+  --nav-on-bg: #2B1A0F;
+  --nav-on-ink: #F6EEE4;
+  --chip-on-bg: #2B1A0F;
+  --chip-on-ink: #F6EEE4;
+  --backdrop: rgba(30, 15, 6, .5);
+  --input-bg: #FFFFFF;
+  --input-border: rgba(74, 37, 12, .3);
+  --card-bg: rgba(255, 255, 255, .72);
+  --card-border: 1px solid rgba(74, 37, 12, .11);
+  --card-shadow: 0 10px 30px rgba(74, 37, 12, .07);
+  --card-shadow-hover: 0 24px 50px rgba(74, 37, 12, .16);
+  --shadow: 0 8px 28px rgba(74, 37, 12, .1);
+  --shadow-lg: 0 30px 70px rgba(74, 37, 12, .2);
+  --art-plate: rgba(74, 37, 12, .08);
+  --art-glass: rgba(255, 255, 255, .5);
+  --art-glass-stroke: rgba(74, 37, 12, .3);
+
+  --error: #B3261E; --error-bg: rgba(179, 38, 30, .08); --error-ink: #8C1D18;
+  --success: #1E7A45; --success-bg: rgba(30, 122, 69, .1); --success-ink: #17603A;
+}
+
+/* Renk değişiminde yumuşak geçiş (yalnız düğmeyle değiştirilirken, js/season.js) */
+html.mode-anim, html.mode-anim body, html.mode-anim :is(.site-header, .card-inner, .feature, .flavor-card, .site-nav ul, .origin-face, .cta-inner, .filters, .dialog, .chip, .btn) {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important;
+}
+
+html[data-mode="light"]:not(.a11y-contrast) {
+  /* ---------- Zemin ---------- */
+  & body {
+    background: radial-gradient(1200px 800px at 50% -10%, #F1DBBD 0%, #F7EDE0 45%, #F6EFE5 100%) fixed, #F6EFE5;
+    color: var(--text);
+  }
+
+  /* ---------- Üst bilgi ---------- */
+  & .site-header { background: linear-gradient(to bottom, rgba(246, 239, 229, .92), rgba(246, 239, 229, 0)); }
+  & .site-header.is-scrolled {
+    background: rgba(250, 245, 238, .9); border-bottom-color: rgba(74, 37, 12, .12); box-shadow: 0 10px 30px rgba(74, 37, 12, .1);
+  }
+  & .logo { color: #1A0E06; }
+  & .logo-sub { color: #8A4B1F; }
+  & .site-nav ul { background: rgba(255, 255, 255, .6); border-color: rgba(74, 37, 12, .14); box-shadow: 0 8px 28px rgba(74, 37, 12, .08); }
+  & .site-nav a { color: rgba(43, 26, 15, .8); }
+  & .site-nav a:hover { background: rgba(74, 37, 12, .08); color: #1A0E06; }
+  & .site-nav a[aria-current="page"] { background: #2B1A0F; color: #FFF8EE; }
+  & .nav-toggle { background: rgba(255, 255, 255, .7); border-color: rgba(74, 37, 12, .22); }
+  & .nav-toggle-bars, & .nav-toggle-bars::before, & .nav-toggle-bars::after { background: #1A0E06; }
+  & .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+  @media (max-width: 860px) {
+    &.js .site-nav { background: #FAF5EE; border-color: rgba(74, 37, 12, .12); }
+    & .site-nav ul { background: none; border: 0; box-shadow: none; }
+  }
+  /* Yılbaşı ışık zinciri: koyu tel */
+  &.season-yilbasi .site-header::before { filter: saturate(1.2) brightness(.9); }
+
+  /* ---------- Açılış sahnesi: ürün rengi krem tonlara açılır ---------- */
+  & .hero-stage {
+    background: radial-gradient(circle at center,
+      color-mix(in srgb, var(--bg-inner) 42%, #FFF4E4) 0%,
+      color-mix(in srgb, var(--bg-mid) 16%, #F8EDDD) 50%,
+      #F6EFE5 100%);
+  }
+  & .display-title { color: #1A0E06; text-shadow: none; }
+  & .display-title em { color: #9A5F2E; }
+  & .primary-btn, & .ctrl-pill { background: #2B1A0F; color: #FFF8EE; border-color: transparent; }
+  & .primary-btn:hover, & .ctrl-pill:hover { background: #1A0E06; }
+  & .flavor-card { color: #1A0E06; background: rgba(255, 255, 255, .55); border-color: rgba(74, 37, 12, .14); }
+  & .flavor-card:hover { background: rgba(255, 255, 255, .9); border-color: rgba(74, 37, 12, .3); }
+  & .flavor-card[aria-pressed="true"] { border-color: var(--accent); }
+  & .nav-arrow { color: #1A0E06; background: rgba(255, 255, 255, .6); border-color: rgba(74, 37, 12, .18); }
+  & .nav-arrow:hover { background: #fff; }
+  & .scroll-hint:hover { color: #1A0E06; }
+  & .hero-loader, & .hero-status { background: rgba(255, 251, 245, .9); border-color: rgba(74, 37, 12, .15); color: var(--text); }
+  & .award-icon { background: rgba(255, 255, 255, .6); color: #8A4B1F; }
+
+  /* ---------- Bileşenler ---------- */
+  & .btn-ghost { background: rgba(255, 255, 255, .7); border-color: rgba(74, 37, 12, .22); color: #1A0E06; }
+  & .btn-ghost:hover { background: #fff; }
+  & .card-inner:hover { border-color: rgba(176, 112, 58, .5); }
+  & .feature-icon { background: rgba(74, 37, 12, .05); }
+  & .chip:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .6); border-color: rgba(74, 37, 12, .22); color: #1A0E06; }
+  & .tag.tag-season { background: rgba(201, 138, 75, .14); color: #6E3A16; border-color: rgba(154, 95, 46, .4); }
+  & .statement-aside { background: #FFFBF5; border-color: rgba(154, 95, 46, .3); box-shadow: var(--card-shadow); }
+  & .dialog { border-color: rgba(74, 37, 12, .12); }
+  & .dialog-close { background: rgba(74, 37, 12, .06); }
+  & .detail-facts { background: rgba(74, 37, 12, .04); }
+  & .journey-path { filter: drop-shadow(0 0 4px rgba(176, 112, 58, .45)); }
+  & .journey-path-bg { stroke: rgba(74, 37, 12, .2); }
+  & .timeline { border-left-color: rgba(74, 37, 12, .2); }
+  & .av-bg { fill: rgba(74, 37, 12, .08); }
+  & .card-art--photo::after { box-shadow: none; }
+
+  /* Çekirdek kartları */
+  & .origin .origin-front { background: rgba(255, 255, 255, .72); }
+  & .origin .origin-back { background: radial-gradient(420px 260px at 85% 0%, rgba(201, 138, 75, .16), transparent 70%), #FFFBF5; }
+  & .radar-grid, & .radar-spoke { stroke: rgba(74, 37, 12, .16); }
+  & .taste-meter i:not(.on) { background: rgba(74, 37, 12, .12); }
+  & .roast { background: rgba(74, 37, 12, .05); }
+
+  /* Mevsim duyurusu */
+  & .season-pill { background: #FFFBF5; color: #2B1A0F; border-color: rgba(176, 112, 58, .35); box-shadow: 0 18px 40px rgba(74, 37, 12, .16); }
+  & .season-pill-close { background: rgba(74, 37, 12, .07); color: #2B1A0F; }
+  & .season-pill a { color: #8A4B1F; }
+  & .season-pill-close:hover { background: rgba(74, 37, 12, .14); }
+
+  /* Erişilebilirlik paneli */
+  & .a11y-opt-box { background: rgba(74, 37, 12, .03); }
+  & .a11y-switch input:not(:checked) ~ .a11y-switch-track { background: rgba(74, 37, 12, .2); }
+
+  /* ---------- Üst menü: arama, mevsim ve tema düğmeleri ---------- */
+  & .site-search .site-search-input { background: rgba(255, 255, 255, .78); border-color: rgba(74, 37, 12, .2); color: #2B1A0F; }
+  & .site-search .site-search-input:hover { border-color: rgba(176, 112, 58, .6); }
+  & .site-search .site-search-input:focus { background: #fff; border-color: #B0703A; box-shadow: 0 0 0 3px rgba(28, 109, 208, .35); }
+  & .site-search-input::placeholder { color: rgba(43, 26, 15, .55); }
+  & .site-search-ico { stroke: #8A4B1F; }
+  @media (max-width: 1360px) {
+    & .site-search .site-search-input { color: transparent; }
+    & .site-search:focus-within .site-search-input { color: #2B1A0F; background: #fff; }
+    & .site-search:focus-within .site-search-input::placeholder { color: rgba(43, 26, 15, .55); }
+  }
+  & :is(.site-search-pop, .season-menu) { background: #FFFBF5; border-color: rgba(176, 112, 58, .3); box-shadow: 0 24px 50px rgba(74, 37, 12, .18); }
+  & .site-search-opt[aria-selected="true"] { background: rgba(176, 112, 58, .12); box-shadow: inset 0 0 0 1px rgba(176, 112, 58, .55); }
+  & .site-search-opt-ico { background: rgba(176, 112, 58, .12); }
+  & .site-search-opt-ico svg { stroke: #8A4B1F; }
+  & .site-search-opt-title { color: #1A0E06; }
+  & .site-search-opt-sub, & .site-search-more { color: rgba(43, 26, 15, .66); }
+  & .site-search-more strong { color: #1A0E06; }
+  & .site-search-opt-type, & .season-menu-title { color: #8A4B1F; }
+  & :is(.season-switch-btn, .mode-switch-btn) { background: rgba(255, 255, 255, .78); border-color: rgba(74, 37, 12, .2); color: #8A4B1F; }
+  & :is(.season-switch-btn, .mode-switch-btn):hover, & .season-switch.is-open .season-switch-btn { background: #fff; border-color: #B0703A; }
+  & .season-menu button { color: #2B1A0F; }
+  & .season-menu button:hover, & .season-menu button:focus-visible { background: rgba(176, 112, 58, .12); box-shadow: inset 0 0 0 2px rgba(176, 112, 58, .6); }
+  & .season-menu button small { color: rgba(43, 26, 15, .62); }
+  & .season-menu [aria-checked="true"] { color: #1A0E06; }
+  & :is(.season-menu-ico, .season-switch-ico) { color: #8A4B1F; }
+  & .season-menu-check { stroke: #8A4B1F; }
+
+  /* ---------- Fare efektleri ---------- */
+  & .cursor-glow::before { background: radial-gradient(circle, rgba(201, 138, 75, .2), rgba(201, 138, 75, .07) 42%, rgba(201, 138, 75, 0) 70%); mix-blend-mode: multiply; }
+  & .tilt-glare { background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 55%); mix-blend-mode: normal; }
+  & .tilt-glare::before { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(176, 112, 58, .85), rgba(176, 112, 58, 0) 70%); }
+}
