@@ -1,4 +1,4 @@
-# Noisette Kahve & Tatlı — Şablon 2: Espresso Gecesi
+# Noisette Kahve & Tatlı
 
 Adını Fransızcada "fındık" anlamına gelen, aynı zamanda bir damla sütle yumuşatılmış espressoya da verilen addan alan, kahve ve fırın tatlıları üzerine bir mahalle kafesi (demo). Sayfa koyu bir radyal gradyan zeminle açılır. Ortada imlece doğru eğilen 3D bir ürün durur, etrafında imleçten kaçan 3D nesneler süzülür. Başlıklar zarif bir serif yazı tipiyle (Fraunces) yazılır, menü cam efektli bir hap çubuktur. Sitede gerçek ürün fotoğrafları (Unsplash) ve LottieFiles animasyonları kullanılır.
 
